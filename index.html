@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="CreatorKit offers free YouTube creator tools, DJ tools, word counters and everyday online utilities.">
+<title>CreatorKit - Free Online Tools</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #172033;
+}
+header {
+  background: #101827;
+  color: white;
+  padding: 17px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 23px; font-weight: 800; }
+.logo span { color: #48b7ff; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+.lang {
+  background: #263449;
+  color: white;
+  border: 1px solid #52627a;
+  border-radius: 8px;
+  padding: 9px 13px;
+}
+.hero {
+  background: linear-gradient(135deg,#101827,#193b63);
+  color: white;
+  text-align: center;
+  padding: 58px 18px;
+}
+.hero h1 { font-size: clamp(30px,7vw,46px); margin: 0 0 12px; }
+.hero p { color: #c6d5e8; line-height: 1.6; }
+.search {
+  width: 100%;
+  max-width: 470px;
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 0;
+}
+.container { max-width: 960px; margin: auto; padding: 30px 17px; }
+h2 { font-size: 23px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 15px;
+}
+.card {
+  background: white;
+  border: 1px solid #e2e7ef;
+  border-radius: 14px;
+  padding: 20px;
+  cursor: pointer;
+  transition: .2s;
+}
+.card:hover { transform: translateY(-3px); border-color: #438fe8; }
+.card .emoji { font-size: 30px; }
+.card h3 { margin-bottom: 7px; }
+.card p { color: #68758a; font-size: 14px; line-height: 1.5; }
+.tool {
+  display: none;
+  background: white;
+  border: 1px solid #e2e7ef;
+  border-radius: 15px;
+  padding: 22px;
+  margin-top: 24px;
+}
+.tool.active { display: block; }
+.back {
+  border: 0;
+  background: #eaf1fb;
+  color: #1e65ad;
+  padding: 9px 13px;
+  border-radius: 8px;
+}
+.field {
+  width: 100%;
+  border: 1px solid #d5dce7;
+  border-radius: 9px;
+  padding: 13px;
+  margin: 9px 0;
+  outline-color: #438fe8;
+}
+textarea.field { min-height: 120px; resize: vertical; }
+.action {
+  background: #176bc0;
+  color: white;
+  border: 0;
+  padding: 12px 17px;
+  border-radius: 9px;
+  margin: 5px 4px 5px 0;
+}
+.result {
+  background: #eef5ff;
+  padding: 13px;
+  border-radius: 9px;
+  margin-top: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.muted { color: #68758a; font-size: 13px; }
+footer {
+  text-align: center;
+  padding: 28px 15px;
+  color: #718096;
+  background: #101827;
+  font-size: 13px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Creator<span>Kit</span></div>
+  <button class="lang" onclick="toggleLanguage()" id="langBtn">বাংলা</button>
+</header>
+
+<section class="hero">
+  <h1 id="heroTitle">Everything You Need, In One Place.</h1>
+  <p id="heroText">Free online tools for creators and everyday tasks.</p>
+  <input class="search" id="search" placeholder="Search tools..." oninput="filterTools()">
+</section>
+
+<main class="container">
+  <h2 id="sectionTitle">Explore Free Tools</h2>
+
+  <div class="grid" id="toolGrid">
+    <div class="card" data-tool="youtube" onclick="openTool('youtube')">
+      <div class="emoji">▶️</div>
+      <h3 data-en="YouTube Title Counter" data-bn="ইউটিউব টাইটেল কাউন্টার">YouTube Title Counter</h3>
+      <p data-en="Count title characters and check length." data-bn="টাইটেলের অক্ষর সংখ্যা ও দৈর্ঘ্য দেখুন।">Count title characters and check length.</p>
+    </div>
+
+    <div class="card" data-tool="bpm" onclick="openTool('bpm')">
+      <div class="emoji">🎧</div>
+      <h3 data-en="DJ BPM Calculator" data-bn="ডিজে BPM ক্যালকুলেটর">DJ BPM Calculator</h3>
+      <p data-en="Calculate half-time and double-time BPM." data-bn="হাফ-টাইম ও ডাবল-টাইম BPM হিসাব করুন।">Calculate half-time and double-time BPM.</p>
+    </div>
+
+    <div class="card" data-tool="text" onclick="openTool('text')">
+      <div class="emoji">📝</div>
+      <h3 data-en="Word & Character Counter" data-bn="ওয়ার্ড ও ক্যারেক্টার কাউন্টার">Word & Character Counter</h3>
+      <p data-en="Count words, characters and sentences." data-bn="শব্দ, অক্ষর ও বাক্য গুনুন।">Count words, characters and sentences.</p>
+    </div>
+  </div>
+
+  <section class="tool" id="youtube">
+    <button class="back" onclick="goHome()" data-en="← Back to tools" data-bn="← টুলসে ফিরে যান">← Back to tools</button>
+    <h2 data-en="YouTube Title Counter" data-bn="ইউটিউব টাইটেল কাউন্টার">YouTube Title Counter</h2>
+    <input class="field" id="titleInput" maxlength="300" placeholder="Enter your YouTube title..." oninput="countTitle()">
+    <div class="result" id="titleResult">Characters: 0 / 100</div>
+    <p class="muted">YouTube titles support up to 100 characters.</p>
+    <button class="action" onclick="copyText('titleInput')">Copy Title</button>
+  </section>
+
+  <section class="tool" id="bpm">
+    <button class="back" onclick="goHome()" data-en="← Back to tools" data-bn="← টুলসে ফিরে যান">← Back to tools</button>
+    <h2 data-en="DJ BPM Calculator" data-bn="ডিজে BPM ক্যালকুলেটর">DJ BPM Calculator</h2>
+    <input class="field" id="bpmInput" type="number" min="1" max="999" placeholder="Enter BPM" oninput="calculateBPM()">
+    <div class="result" id="bpmResult">Enter a BPM to calculate.</div>
+    <button class="action" onclick="copyResult('bpmResult')">Copy Result</button>
+  </section>
+
+  <section class="tool" id="text">
+    <button class="back" onclick="goHome()" data-en="← Back to tools" data-bn="← টুলসে ফিরে যান">← Back to tools</button>
+    <h2 data-en="Word & Character Counter" data-bn="ওয়ার্ড ও ক্যারেক্টার কাউন্টার">Word & Character Counter</h2>
+    <textarea class="field" id="textInput" placeholder="Type or paste your text here..." oninput="countText()"></textarea>
+    <div class="result" id="textResult">
+      Words: 0 | Characters: 0 | Sentences: 0
+    </div>
+    <button class="action" onclick="copyText('textInput')">Copy Text</button>
+    <button class="action" onclick="clearText()">Clear</button>
+  </section>
+</main>
+
+<footer>
+  <strong>CreatorKit</strong>
+  <p>Free Tools. Smarter Creation.</p>
+  <p>© 2027 CreatorKit. All rights reserved.</p>
+</footer>
+
+<script>
+let bengali = false;
+
+function toggleLanguage() {
+  bengali = !bengali;
+  document.getElementById("langBtn").textContent = bengali ? "English" : "বাংলা";
+  document.getElementById("heroTitle").textContent = bengali
+    ? "আপনার প্রয়োজনীয় সব টুল এক জায়গায়।"
+    : "Everything You Need, In One Place.";
+  document.getElementById("heroText").textContent = bengali
+    ? "ক্রিয়েটর ও দৈনন্দিন কাজের জন্য ফ্রি অনলাইন টুলস।"
+    : "Free online tools for creators and everyday tasks.";
+  document.getElementById("sectionTitle").textContent = bengali
+    ? "ফ্রি টুলস ব্যবহার করুন"
+    : "Explore Free Tools";
+
+  document.querySelectorAll("[data-en]").forEach(el => {
+    el.textContent = bengali ? el.dataset.bn : el.dataset.en;
+  });
+
+  document.getElementById("search").placeholder =
+    bengali ? "টুলস খুঁজুন..." : "Search tools...";
+}
+
+function openTool(id) {
+  document.querySelectorAll(".tool").forEach(el => el.classList.remove("active"));
+  document.getElementById("toolGrid").style.display = "none";
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function goHome() {
+  document.querySelectorAll(".tool").forEach(el => el.classList.remove("active"));
+  document.getElementById("toolGrid").style.display = "grid";
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function filterTools() {
+  const query = document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".card").forEach(card => {
+    card.style.display = card.textContent.toLowerCase().includes(query) ? "" : "none";
+  });
+}
+
+function countTitle() {
+  const value = document.getElementById("titleInput").value;
+  const count = [...value].length;
+  document.getElementById("titleResult").textContent =
+    `Characters: ${count} / 100 | ${count > 100 ? "Over recommended limit" : "Within limit"}`;
+}
+
+function calculateBPM() {
+  const bpm = Number(document.getElementById("bpmInput").value);
+  document.getElementById("bpmResult").textContent =
+    bpm > 0 && bpm <= 999
+    ? `Original: ${bpm} BPM | Half-time: ${(bpm / 2).toFixed(1)} BPM | Double-time: ${bpm * 2} BPM`
+    : "Enter a valid BPM between 1 and 999.";
+}
+
+function countText() {
+  const value = document.getElementById("textInput").value;
+  const words = value.trim() ? value.trim().split(/\s+/).length : 0;
+  const chars = [...value].length;
+  const sentences = (value.match(/[.!?।]+/g) || []).length;
+
+  document.getElementById("textResult").textContent =
+    `Words: ${words} | Characters: ${chars} | Sentences: ${sentences}`;
+}
+
+function copyText(id) {
+  const value = document.getElementById(id).value;
+  if (!value) return alert("Nothing to copy!");
+  navigator.clipboard.writeText(value)
+    .then(() => alert("Copied successfully!"))
+    .catch(() => alert("Please select and copy manually."));
+}
+
+function copyResult(id) {
+  navigator.clipboard.writeText(document.getElementById(id).textContent)
+    .then(() => alert("Copied successfully!"))
+    .catch(() => alert("Copy unavailable."));
+}
+
+function clearText() {
+  document.getElementById("textInput").value = "";
+  countText();
+}
+</script>
+
+</body>
+</html>
